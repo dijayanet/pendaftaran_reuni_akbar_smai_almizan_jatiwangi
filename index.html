@@ -96,17 +96,28 @@ button.primary:disabled{opacity:.6;cursor:wait}
             <select id="angkatan" name="angkatan" required><option value="">Pilih tahun lulus</option></select>
             <div class="err">Pilih tahun angkatan.</div></div>
         </div>
+        <div class="field"><label for="tglLahir">Tanggal lahir <span class="req">*</span></label>
+          <input id="tglLahir" name="tglLahir" type="date" required min="1940-01-01">
+          <div class="err">Isi tanggal lahir yang valid.</div></div>
+        <div id="wilLahir" data-judul="Tempat lahir"></div>
+        <div id="wilAlamat" data-judul="Alamat domisili sekarang"></div>
         <div class="row">
-          <div class="field"><label for="tempatLahir">Tempat lahir <span class="req">*</span></label>
-            <input id="tempatLahir" name="tempatLahir" required maxlength="60">
-            <div class="err">Tempat lahir wajib diisi.</div></div>
-          <div class="field"><label for="tglLahir">Tanggal lahir <span class="req">*</span></label>
-            <input id="tglLahir" name="tglLahir" type="date" required min="1940-01-01">
-            <div class="err">Isi tanggal lahir yang valid.</div></div>
+          <div class="field"><label for="almDusun">Dusun / Blok</label>
+            <input id="almDusun" maxlength="40" autocomplete="off"></div>
+          <div class="field"><label for="almNo">Nomor rumah</label>
+            <input id="almNo" maxlength="15" autocomplete="off"></div>
         </div>
-        <div class="field"><label for="alamat">Alamat lengkap <span class="req">*</span></label>
-          <textarea id="alamat" name="alamat" rows="3" required maxlength="250" autocomplete="street-address" placeholder="Jalan, RT/RW, desa/kelurahan, kecamatan, kabupaten/kota, provinsi"></textarea>
-          <div class="err">Alamat lengkap wajib diisi.</div></div>
+        <div class="row">
+          <div class="field"><label for="almRT">RT <span class="req">*</span></label>
+            <input id="almRT" maxlength="3" inputmode="numeric" placeholder="001" autocomplete="off">
+            <div class="err">RT diisi angka, 3 digit (contoh 001).</div></div>
+          <div class="field"><label for="almRW">RW <span class="req">*</span></label>
+            <input id="almRW" maxlength="3" inputmode="numeric" placeholder="002" autocomplete="off">
+            <div class="err">RW diisi angka, 3 digit (contoh 002).</div></div>
+        </div>
+        <div class="field"><label for="almPos">Kode pos</label>
+          <input id="almPos" maxlength="5" inputmode="numeric" autocomplete="postal-code">
+          <div class="err">Kode pos terdiri dari 5 angka.</div></div>
       </fieldset>
 
       <fieldset>
@@ -130,23 +141,28 @@ button.primary:disabled{opacity:.6;cursor:wait}
         <div class="field"><label for="profesi">Profesi / pekerjaan sekarang <span class="req">*</span></label>
           <select id="profesi" name="profesi" required>
             <option value="">Pilih profesi</option>
-            <option>Guru</option><option>Dosen</option><option>PNS/ASN</option><option>Karyawan Swasta</option>
-            <option>Wiraswasta</option><option>TNI/Polri</option><option>Tenaga Kesehatan</option>
-            <option>Ibu Rumah Tangga</option><option>Belum Bekerja</option><option>Lainnya</option>
+            <optgroup label="Pendidikan"><option>Guru</option><option>Dosen</option><option>Kepala Sekolah</option><option>Tenaga Kependidikan</option><option>Tutor/Bimbel</option></optgroup>
+            <optgroup label="Pemerintahan"><option>PNS/ASN</option><option>PPPK</option><option>TNI</option><option>Polri</option><option>Perangkat Desa</option></optgroup>
+            <optgroup label="Kesehatan"><option>Dokter</option><option>Perawat</option><option>Bidan</option><option>Apoteker</option><option>Tenaga Kesehatan Lainnya</option></optgroup>
+            <optgroup label="Swasta"><option>Karyawan Swasta</option><option>Buruh/Pekerja Pabrik</option><option>Sales</option><option>Driver/Ojek Online</option><option>Buruh Tani</option><option>Petani</option><option>Nelayan</option></optgroup>
+            <optgroup label="Wirausaha"><option>Wiraswasta</option><option>Pedagang</option><option>UMKM</option><option>Konten Kreator</option><option>Freelancer</option></optgroup>
+            <optgroup label="Lainnya"><option>Ibu Rumah Tangga</option><option>Mahasiswa</option><option>Belum Bekerja</option><option>Pensiunan</option><option>Lainnya</option></optgroup>
           </select>
           <div class="err">Pilih profesi.</div></div>
-        <div class="field" id="profesiLainWrap" style="display:none"><label for="profesiLain">Tulis profesi Anda <span class="req">*</span></label>
-          <input id="profesiLain" maxlength="60">
-          <div class="err">Tulis profesi Anda.</div></div>
+        <div class="field" id="profesiLainWrap" style="display:none"><label for="profesiLain">Sebutkan profesi Anda <span class="req">*</span></label>
+          <input id="profesiLain" maxlength="60" placeholder="Contoh: Konten Kreator">
+          <div class="err">Sebutkan profesi Anda.</div></div>
         <div class="field"><label for="instansi">Nama instansi / sekolah / tempat bekerja <span class="req rq">*</span></label>
           <input id="instansi" name="instansi" maxlength="100">
           <div class="err">Nama instansi wajib diisi.</div></div>
-        <div class="field"><label for="alamatKerja">Alamat tempat bekerja <span class="req rq">*</span></label>
-          <input id="alamatKerja" name="alamatKerja" maxlength="200" placeholder="Jalan, kecamatan, kota/kabupaten">
-          <div class="err">Alamat tempat bekerja wajib diisi.</div></div>
+        <div id="wilKerja" data-judul="Alamat tempat bekerja" data-rq="1"></div>
+        <div class="field"><label for="krjJalan">Nama jalan / keterangan lokasi kerja <span class="req rq">*</span></label>
+          <input id="krjJalan" maxlength="120" placeholder="Contoh: Jl. Raya Jatiwangi No. 10">
+          <div class="err">Nama jalan tempat bekerja wajib diisi.</div></div>
         <div class="row">
           <div class="field"><label for="tahunMulai">Tahun mulai bekerja <span class="req rq">*</span></label>
             <input id="tahunMulai" name="tahunMulai" type="number" inputmode="numeric" min="1950" placeholder="Contoh: 2015">
+            <div class="warnbox" id="warnMulai" role="status"></div>
             <div class="err">Isi tahun mulai yang valid.</div></div>
           <div class="field"><label for="tahunSelesai">Tahun selesai bekerja <span class="req rq">*</span></label>
             <input id="tahunSelesai" name="tahunSelesai" type="number" inputmode="numeric" min="1950" placeholder="Contoh: 2022">
@@ -161,47 +177,83 @@ button.primary:disabled{opacity:.6;cursor:wait}
         <p class="hint" style="margin:0 0 12px">Maksimal 2 MB per file. Foto dari HP dikompres otomatis. PDF harus sudah di bawah 2 MB. Dokumen disimpan di penyimpanan tertutup milik panitia/sekolah.</p>
         <div id="dokBlock">
           <div class="field dok" data-j="foto">
-            <label for="f_foto">Pas foto 3x4 atau 4x6 (JPG/PNG) <span class="req">*</span></label>
-            <input type="file" id="f_foto" accept="image/jpeg,image/png">
+            <label for="f_foto">Pas foto 3x4 atau 4x6 (JPG/JPEG/PNG/PDF) <span class="req">*</span></label>
+            <input type="file" id="f_foto" accept="image/jpeg,image/png,application/pdf,.jpg,.jpeg,.png,.pdf,.heic,.heif">
             <div class="crop" id="cropBox" style="display:none">
               <canvas id="cropCv" width="300" height="400"></canvas>
               <label for="cropZoom">Zoom</label>
               <input type="range" id="cropZoom" min="1" max="3" step="0.02" value="1">
               <div class="hint">Geser foto, lalu atur zoom sampai wajah pas di tengah. Hasil potongan inilah yang disimpan dan dipakai di kartu peserta.</div>
             </div>
-            <div class="hint">Dipakai untuk Kartu Peserta dan arsip alumni.</div>
+            <div class="hint">Dipakai untuk Kartu Peserta dan arsip alumni. Bila PDF, halaman pertama diubah jadi gambar lalu dipotong 3:4.</div>
+            <div class="fpv" id="pv_foto"></div>
             <div class="dst" id="st_foto" aria-live="polite"></div>
             <button type="button" class="btn alt mini upbtn" data-up="foto">Unggah</button><button type="button" class="btn alt mini ganti" data-ganti="foto">Ganti file</button>
             <div class="err">Pilih pas foto.</div>
           </div>
           <div class="field dok" data-j="ktp">
             <label for="f_ktp">KTP (JPG/PNG/PDF) <span class="req">*</span></label>
-            <input type="file" id="f_ktp" accept="image/jpeg,image/png,application/pdf">
+            <input type="file" id="f_ktp" accept="image/jpeg,image/png,application/pdf,.jpg,.jpeg,.png,.pdf,.heic,.heif">
             <div class="hint">Dipakai untuk mencocokkan identitas alumni di arsip sekolah.</div>
-            <div class="dst" id="st_ktp" aria-live="polite"></div>
+            <div class="fpv" id="pv_ktp"></div><div class="dst" id="st_ktp" aria-live="polite"></div>
             <button type="button" class="btn alt mini upbtn" data-up="ktp">Unggah</button><button type="button" class="btn alt mini ganti" data-ganti="ktp">Ganti file</button>
             <div class="err">Pilih file KTP.</div>
           </div>
           <div class="field dok" data-j="ijazah">
             <label for="f_ijazah">Ijazah terakhir / ijazah SMA Al-Mizan (JPG/PNG/PDF) <span class="req">*</span></label>
-            <input type="file" id="f_ijazah" accept="image/jpeg,image/png,application/pdf">
+            <input type="file" id="f_ijazah" accept="image/jpeg,image/png,application/pdf,.jpg,.jpeg,.png,.pdf,.heic,.heif">
             <div class="hint">Dipakai untuk memastikan Anda benar alumni dan mencatat tahun lulus di arsip.</div>
-            <div class="dst" id="st_ijazah" aria-live="polite"></div>
+            <div class="fpv" id="pv_ijazah"></div><div class="dst" id="st_ijazah" aria-live="polite"></div>
             <button type="button" class="btn alt mini upbtn" data-up="ijazah">Unggah</button><button type="button" class="btn alt mini ganti" data-ganti="ijazah">Ganti file</button>
             <div class="err">Pilih file ijazah.</div>
           </div>
+          <div class="field dok" data-j="kenangan1">
+            <label for="f_kenangan1">Foto kenangan di SMAI 1 (JPG/PNG), untuk video dokumenter <span class="req">*</span></label>
+            <input type="file" id="f_kenangan1" accept="image/jpeg,image/png,.jpg,.jpeg,.png,.heic,.heif">
+            <div class="fpv" id="pv_kenangan1"></div><div class="dst" id="st_kenangan1" aria-live="polite"></div>
+            <button type="button" class="btn alt mini upbtn" data-up="kenangan1">Unggah</button><button type="button" class="btn alt mini ganti" data-ganti="kenangan1">Ganti file</button>
+            <div class="err">Pilih foto kenangan 1.</div>
+          </div>
+          <div class="field dok" data-j="kenangan2">
+            <label for="f_kenangan2">Foto kenangan di SMAI 2 (JPG/PNG) <span class="req">*</span></label>
+            <input type="file" id="f_kenangan2" accept="image/jpeg,image/png,.jpg,.jpeg,.png,.heic,.heif">
+            <div class="fpv" id="pv_kenangan2"></div><div class="dst" id="st_kenangan2" aria-live="polite"></div>
+            <button type="button" class="btn alt mini upbtn" data-up="kenangan2">Unggah</button><button type="button" class="btn alt mini ganti" data-ganti="kenangan2">Ganti file</button>
+            <div class="err">Pilih foto kenangan 2.</div>
+          </div>
+          <div class="field dok" data-j="kenangan3">
+            <label for="f_kenangan3">Foto kenangan di SMAI 3 (JPG/PNG), tidak wajib</label>
+            <input type="file" id="f_kenangan3" accept="image/jpeg,image/png,.jpg,.jpeg,.png,.heic,.heif">
+            <div class="fpv" id="pv_kenangan3"></div><div class="dst" id="st_kenangan3" aria-live="polite"></div>
+            <button type="button" class="btn alt mini upbtn" data-up="kenangan3">Unggah</button><button type="button" class="btn alt mini ganti" data-ganti="kenangan3">Ganti file</button>
+          </div>
           <div class="field dok" data-j="kk">
             <label for="f_kk">Kartu Keluarga (JPG/PNG/PDF), tidak wajib</label>
-            <input type="file" id="f_kk" accept="image/jpeg,image/png,application/pdf">
+            <input type="file" id="f_kk" accept="image/jpeg,image/png,application/pdf,.jpg,.jpeg,.png,.pdf,.heic,.heif">
             <div class="hint">Dipakai untuk melengkapi data keluarga alumni di arsip. Boleh dilewati.</div>
-            <div class="dst" id="st_kk" aria-live="polite"></div>
+            <div class="fpv" id="pv_kk"></div><div class="dst" id="st_kk" aria-live="polite"></div>
             <button type="button" class="btn alt mini upbtn" data-up="kk">Unggah</button><button type="button" class="btn alt mini ganti" data-ganti="kk">Ganti file</button>
           </div>
         </div>
       </fieldset>
 
       <fieldset>
-        <legend>Kehadiran dan Harapan</legend>
+        <legend>Kenangan di Al-Mizan</legend>
+        <p class="hint" style="margin:0 0 12px">Dipakai untuk video dokumenter reuni di akhir acara. Foto kenangan diunggah pada bagian "Dokumen" setelah Anda menekan Daftar.</p>
+        <div class="field"><label for="kesan">Kesan dan pesan selama di SMA Islam Al-Mizan (untuk guru atau rekan) <span class="req">*</span></label>
+          <textarea id="kesan" name="kesan" rows="5" required maxlength="800" placeholder="Tuliskan kesan dan pesan Anda"></textarea>
+          <div class="err">Kesan dan pesan wajib diisi.</div></div>
+        <div class="field"><label for="guruNama">Nama guru yang berkesan di SMAI <span class="req">*</span></label>
+          <input id="guruNama" name="guruNama" required maxlength="200" placeholder="Boleh lebih dari satu, pisahkan dengan koma">
+          <div class="err">Tulis minimal satu nama guru.</div></div>
+        <div class="field"><label for="rekanNama">Nama rekan yang berkesan di SMAI <span class="req">*</span></label>
+          <input id="rekanNama" name="rekanNama" required maxlength="200" placeholder="Boleh lebih dari satu, pisahkan dengan koma">
+          <div class="err">Tulis minimal satu nama rekan.</div></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Kehadiran, Kaos, dan Harapan</legend>
+        <div class="rincian" id="rincian"></div>
         <div class="row">
           <div class="field"><label for="jumlah">Jumlah peserta yang hadir <span class="req">*</span></label>
             <select id="jumlah" name="jumlah" required>
@@ -211,9 +263,16 @@ button.primary:disabled{opacity:.6;cursor:wait}
             <div class="hint">Termasuk pasangan dan anak yang ikut.</div></div>
           <div class="field"><label for="kaos">Ukuran kaos <span class="req">*</span></label>
             <select id="kaos" name="kaos" required><option value="">Pilih ukuran</option>
-              <option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>3XL</option></select>
+              <option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>XXXL</option></select>
             <div class="err">Pilih ukuran kaos.</div></div>
         </div>
+        <details class="tabelkaos" id="tabelKaosBox"><summary>Lihat tabel ukuran kaos (lebar dada x panjang)</summary>
+          <div id="tabelKaos"></div></details>
+        <div class="field" id="lenganWrap" style="display:none"><label for="lengan">Model lengan kaos <span class="req">*</span></label>
+          <select id="lengan" name="lengan"><option value="">Pilih model lengan</option></select>
+          <div class="err">Pilih model lengan kaos.</div></div>
+        <div class="field"><label for="konsumsi">Catatan konsumsi (tidak wajib)</label>
+          <textarea id="konsumsi" name="konsumsi" rows="2" maxlength="200" placeholder="Contoh: alergi udang, tidak makan pedas. Kosongkan bila tidak ada."></textarea></div>
         <div class="field"><label for="harapan">Harapan untuk reuni dan untuk Al-Mizan <span class="req">*</span></label>
           <textarea id="harapan" name="harapan" rows="4" required maxlength="600" placeholder="Tuliskan harapan Anda"></textarea>
           <div class="err">Harapan wajib diisi.</div></div>
@@ -224,7 +283,7 @@ button.primary:disabled{opacity:.6;cursor:wait}
       <div class="hp" aria-hidden="true"><label>Jangan diisi <input name="website" tabindex="-1" autocomplete="off"></label></div>
 
       <label class="check" id="setujuWrap"><input type="checkbox" id="setuju" required>
-        <span>Saya menyetujui data dan dokumen saya disimpan oleh sekolah untuk keperluan arsip alumni dan tidak dibagikan ke pihak lain. <span class="req">*</span></span></label>
+        <span>Saya menyetujui data dan dokumen saya disimpan oleh sekolah untuk keperluan arsip alumni dan tidak dibagikan ke pihak lain. Foto kenangan serta kesan dan pesan saya boleh dipakai panitia/sekolah untuk video dokumenter reuni. <span class="req">*</span></span></label>
       <div class="err" id="setujuErr" style="margin:-4px 0 12px">Persetujuan wajib dicentang.</div>
 
       <button class="primary" id="kirim" type="submit">Daftar Sekarang</button>
@@ -257,8 +316,10 @@ button.primary:disabled{opacity:.6;cursor:wait}
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>IG @smaunggulanalmizan</a>
     <a href="https://www.facebook.com/smaunggulanalmizan" target="_blank" rel="noopener" aria-label="Facebook SMA Unggulan Al-Mizan">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M15.5 8.5h-1.7c-1 0-1.8.8-1.8 1.8V21M9.5 13h5.5"/></svg>FB SMA Unggulan Al-Mizan</a>
-    <a href="https://www.youtube.com/@smaunggulanal-mizan" target="_blank" rel="noopener" aria-label="YouTube SMA Unggulan Al-Mizan">
+    <a href="https://youtube.com/@smaunggulanalmizan?si=OS4H7duv9hCz81rX" target="_blank" rel="noopener" aria-label="YouTube SMA Unggulan Al-Mizan">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.3v5.4l4.6-2.7z" fill="currentColor"/></svg>YT SMA UNGGULAN AL-MIZAN</a>
+    <a href="https://vm.tiktok.com/ZS95b2mpxDEsY-zsp9e/" target="_blank" rel="noopener" aria-label="TikTok SMA Unggulan Al-Mizan">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2 4.2 4.5 4.5"/></svg>TikTok SMA Unggulan Al-Mizan</a>
     <a href="https://smaunggulanalmizan.sch.id" target="_blank" rel="noopener" aria-label="Situs resmi SMA Unggulan Al-Mizan">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>Web smaunggulanalmizan.sch.id</a>
   </div>
