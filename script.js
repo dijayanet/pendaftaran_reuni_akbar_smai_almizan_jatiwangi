@@ -14,7 +14,7 @@
   var BANKS = ['BJB', 'BRI', 'BCA', 'Mandiri', 'BNI', 'DANA', 'OVO', 'GoPay', 'Lainnya'];
   var TANPA_KERJA = ['Belum Bekerja', 'Ibu Rumah Tangga', 'Pensiunan', 'Mahasiswa'];
   var ALOKASI = C.alokasi || { iuran: 25000, kaos: 100000, snack: 25000 };
-  var LENGAN = (C.modelLengan || []).filter(Boolean);
+  var LENGAN = (C.modelLengan || ['Pendek', 'Panjang']).filter(Boolean); // config.js lama tanpa modelLengan: pakai dua model; isi [] di config bila hanya satu model
   var UMUR_LULUS_MIN = 15, UMUR_LULUS_MAX = 25, UMUR_MIN = 15;
   var DOK = [{ j: 'foto', nm: 'Pas foto', wajib: true }, { j: 'ktp', nm: 'KTP', wajib: true }, { j: 'ijazah', nm: 'Ijazah', wajib: true }, { j: 'kk', nm: 'KK', wajib: false },
     { j: 'kenangan1', nm: 'Foto kenangan 1', wajib: true }, { j: 'kenangan2', nm: 'Foto kenangan 2', wajib: true }, { j: 'kenangan3', nm: 'Foto kenangan 3', wajib: false }];
@@ -196,7 +196,7 @@
     if (tot !== BIAYA && window.console) console.warn('Jumlah alokasi (' + tot + ') tidak sama dengan biaya per peserta (' + BIAYA + '). Periksa config.js.');
   }
   function bangunKaos() {
-    var t = C.tabelKaos || [], box = $('tabelKaosBox');
+    var t = C.tabelKaos || [{ u: 'S', lebar: 49, panjang: 67 }, { u: 'M', lebar: 52, panjang: 70 }, { u: 'L', lebar: 54, panjang: 72 }, { u: 'XL', lebar: 57, panjang: 74 }, { u: 'XXL', lebar: 60, panjang: 76 }, { u: 'XXXL', lebar: 63, panjang: 78 }], box = $('tabelKaosBox');
     if (!t.length) { box.style.display = 'none'; }
     else {
       var h = '<table><tr><th>Ukuran</th><th>Lebar dada (cm)</th><th>Panjang (cm)</th></tr>';
